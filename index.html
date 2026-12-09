@@ -4,49 +4,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIS Frequência</title>
+  <meta name="theme-color" content="#102b50">
+  <title>SIS FREQUÊNCIA | Gestão Esportiva</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
-<div class="layout">
+<div class="app">
 
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-icon">SF</div>
       <div>
         <h2>SIS FREQUÊNCIA</h2>
-        <small>Gestão esportiva</small>
+        <span>GESTÃO ESPORTIVA</span>
       </div>
     </div>
 
     <div class="menu-label">MENU PRINCIPAL</div>
 
-    <nav>
-      <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
-      <button class="nav-item" data-page="membros">♙ Membros</button>
-      <button class="nav-item" data-page="matriculas">▤ Matrículas</button>
-      <button class="nav-item" data-page="unidades">⌖ Unidades / Módulos</button>
-      <button class="nav-item" data-page="modalidades">⚽ Modalidades</button>
-      <button class="nav-item" data-page="turmas">▣ Turmas</button>
-      <button class="nav-item" data-page="atividades">▷ Atividades</button>
-      <button class="nav-item" data-page="frequencia">✓ Frequência</button>
-      <button class="nav-item" data-page="relatorios">▥ Relatórios</button>
-    </nav>
-
-    <div class="menu-label">ADMINISTRAÇÃO</div>
-    <nav>
-      <button class="nav-item" data-page="usuarios">♧ Usuários</button>
-      <button class="nav-item" data-page="configuracoes">⚙ Configurações</button>
+    <nav id="navigation">
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="membros">♙ <span>Membros</span></button>
+      <button class="nav-item" data-page="matriculas">▤ <span>Matrículas</span></button>
+      <button class="nav-item" data-page="unidades">⌖ <span>Unidades / Módulos</span></button>
+      <button class="nav-item" data-page="modalidades">⚽ <span>Modalidades</span></button>
+      <button class="nav-item" data-page="turmas">▣ <span>Turmas</span></button>
+      <button class="nav-item" data-page="atividades">◷ <span>Atividades</span></button>
+      <button class="nav-item" data-page="frequencia">✓ <span>Frequência</span></button>
+      <button class="nav-item" data-page="relatorios">▥ <span>Relatórios</span></button>
+      <button class="nav-item" data-page="usuarios">♧ <span>Usuários</span></button>
+      <button class="nav-item" data-page="configuracoes">⚙ <span>Configurações</span></button>
     </nav>
 
     <div class="sidebar-footer">
-      <div class="avatar">AD</div>
+      <div class="admin-avatar">AD</div>
       <div>
         <strong>Administrador</strong>
-        <small>Gestor do sistema</small>
+        <small>Gestão do sistema</small>
       </div>
     </div>
   </aside>
@@ -54,41 +50,58 @@
   <main class="main">
 
     <header class="topbar">
-      <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-      <div>
-        <h3 id="page-title">Dashboard</h3>
-        <small id="today"></small>
+      <div class="top-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="today"></p>
+        </div>
       </div>
-      <div class="top-actions">
-        <span class="status-dot"></span>
-        <span>Administrador</span>
+
+      <div class="top-right">
+        <span class="system-status"><i></i> Sistema ativo</span>
+        <div class="top-avatar">AD</div>
       </div>
     </header>
 
     <section class="content" id="content"></section>
 
-    <footer>
-      SIS FREQUÊNCIA © 2026 - Sistema de Gestão Esportiva
+    <footer class="footer">
+      SIS FREQUÊNCIA © <span id="year"></span> |
+      Sistema de Gestão Esportiva
     </footer>
+
   </main>
 </div>
 
+<!-- MODAL DE CADASTRO -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <div class="modal-header">
-      <h3 id="modal-title">Cadastro</h3>
-      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div>
+        <h2 id="modal-title">Novo cadastro</h2>
+        <p>Preencha as informações abaixo.</p>
+      </div>
+      <button class="close-button" id="close-modal">×</button>
     </div>
+
     <form id="modal-form">
-      <div id="modal-fields" class="form-grid"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-light" onclick="closeModal()">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Salvar cadastro</button>
+      <div class="form-grid" id="modal-fields"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" id="cancel-modal">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-primary">
+          Salvar cadastro
+        </button>
       </div>
     </form>
   </div>
 </div>
 
-<script src="app.js"></script>
+<!-- MENSAGENS -->
+<div id="toast" class="toast"></div>
+
 </body>
 </html>
